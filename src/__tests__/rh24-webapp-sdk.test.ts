@@ -72,12 +72,15 @@ test('should append random v parameter with ? if no query strings are present in
   expect(iframe.src).toMatch(/\?v=[d]*/)
 })
 
-test('should add the parameter to allow clipboard read and write from app domain', () => {
+test('should delegate clipboard, microphone and autoplay only to the configured app origin', () => {
   const iframe = renderRhodium('app', '/path')
 
-  expect(iframe.allow).toBe(
-    'clipboard-write https://unit-test.rhodium24.io; clipboard-read https://unit-test.rhodium24.io'
-  )
+  expect(iframe.allow.split('; ')).toEqual([
+    'clipboard-write https://unit-test.rhodium24.io',
+    'clipboard-read https://unit-test.rhodium24.io',
+    'microphone https://unit-test.rhodium24.io',
+    'autoplay https://unit-test.rhodium24.io'
+  ])
 })
 
 test('should not append random v parameter if enable cache is true', () => {
