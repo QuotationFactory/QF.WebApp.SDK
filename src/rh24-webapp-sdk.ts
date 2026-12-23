@@ -101,7 +101,9 @@ export class Rh24WebApp {
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
     iframe.sandbox = iframeSandbox.join(' ')
-    iframe.allow = `clipboard-write ${this._config.rh24BaseUrl}; clipboard-read ${this._config.rh24BaseUrl}`
+    iframe.allow = ['clipboard-write', 'clipboard-read', 'microphone', 'autoplay']
+      .map((feature) => `${feature} ${this._config.rh24BaseUrl}`)
+      .join('; ')
 
     element.style.overflowY = 'hidden'
 
